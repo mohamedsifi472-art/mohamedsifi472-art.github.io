@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Sifi, portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a computer science student who builds full-stack web and mobile apps, studies cybersecurity and creates content. Visitors search and filter 24 projects by field and platform and open each one for its features and tech stack. It is a dark black and deep blue design with a live animated shader background, a round portrait, a compact project grid and a terminal-style security section, like an award-style developer portfolio or personal homepage.">
+<meta name="description" content="Mohamed Sifi: third-year computer science student at ESI Algiers, content creator and cybersecurity enthusiast. 24 full-stack web and mobile projects.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="stylesheet" href="css/styles.css?v=6">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<!-- Loader: counts up while fonts and scripts arrive, then wipes away -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader-star" viewBox="-50 -50 100 100"><path id="loaderStar" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+  <div class="loader-count"><span id="loaderNum">0</span></div>
+  <p class="loader-name">Mohamed Sifi</p>
+</div>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-ring"><span class="cursor-label" id="cursorLabel"></span></span><span class="cursor-dot"></span></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Mohamed Sifi, back to top">
+    <svg viewBox="-12 -12 24 24" aria-hidden="true"><path id="brandStar"/></svg>
+    <span>Mohamed Sifi</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#work">Projects</a>
+    <a href="#security">Security</a>
+  </nav>
+  <a class="nav-cta magnetic" href="#contact"><span>Let's talk</span></a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-lines" aria-hidden="true"></span><span class="sr">Menu</span></button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="#about"><span>About</span></a>
+    <a href="#skills"><span>Skills</span></a>
+    <a href="#work"><span>Projects</span></a>
+    <a href="#security"><span>Security</span></a>
+    <a href="#contact"><span>Contact</span></a>
+  </nav>
+</div>
+
+<main id="top">
+  <!-- 1. Hero: the shader shows through -->
+  <section class="hero" id="hero" aria-labelledby="heroName">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="hello"><span class="dot" aria-hidden="true"></span>Hi, I'm</p>
+        <h1 class="hero-name" id="heroName"><span class="line">Mohamed</span><span class="line">Sifi</span></h1>
+        <p class="role"><span class="role-pre">I'm a</span> <span class="role-word" id="roleWord">computer science student</span></p>
+        <p class="lede">Third year at ESI Algiers. I build full-stack web and mobile apps, I'm learning cybersecurity in depth, and I create content about tech.</p>
+        <div class="hero-cta">
+          <a class="btn btn-main magnetic" href="#work"><span>See my projects</span></a>
+          <a class="btn btn-ghost magnetic" href="#contact"><span>Get in touch</span></a>
+        </div>
+      </div>
+      <figure class="avatar" id="avatar">
+        <svg class="avatar-orbit" viewBox="-110 -110 220 220" aria-hidden="true">
+          <circle class="o1" r="106" />
+          <circle class="o2" r="96" />
+          <g class="orb"><circle cx="106" cy="0" r="4" /></g>
+        </svg>
+        <div class="avatar-img" id="portrait"></div>
+        <figcaption class="avatar-cap"><span class="dot" aria-hidden="true"></span>ESI Algiers, third year</figcaption>
+      </figure>
+    </div>
+    <a class="scroll-hint" href="#about" aria-label="Scroll to about">
+      <span class="mouse" aria-hidden="true"><span></span></span>
+    </a>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="mtrack"></div></div>
+
+  <!-- 2. About -->
+  <section class="block about" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap about-grid">
+      <div>
+        <h2 class="sec-title" id="aboutTitle" data-split>About me</h2>
+        <p class="statement" id="statement">I'm Mohamed Sifi, a third-year computer science student at ESI Algiers. I build complete products, from the database and the API to the web front end and the phone app. I'm a cybersecurity enthusiast who has started learning it properly, and a content creator who makes videos about tech.</p>
+      </div>
+      <ul class="facts" id="facts"></ul>
+    </div>
+  </section>
+
+  <!-- 3. Skills -->
+  <section class="block skills" id="skills" aria-labelledby="skillsTitle">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 class="sec-title" id="skillsTitle" data-split>Skills</h2>
+        <p class="sec-lede">Counted from my projects. Each number is how many of the 24 use it.</p>
+      </div>
+      <div class="langs" id="langs"></div>
+      <ul class="tools" id="tools"></ul>
+    </div>
+  </section>
+
+  <!-- 4. Projects -->
+  <section class="block work" id="work" aria-labelledby="workTitle">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 class="sec-title" id="workTitle" data-split>Projects</h2>
+        <p class="sec-lede">24 full-stack projects in six fields. Open one to see what it does and how it's built. The code is private, and I share it on request.</p>
+      </div>
+      <div class="toolbar" id="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <span class="sr">Search projects</span>
+          <input id="q" type="search" placeholder="Search a project, tool or city" autocomplete="off">
+        </label>
+        <div class="seg" id="platformSeg" role="radiogroup" aria-label="Platform"></div>
+        <div class="chips" id="nicheChips" role="radiogroup" aria-label="Field"></div>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <ul class="grid" id="grid"></ul>
+      <p class="empty" id="empty" hidden>No project matches that search. <button type="button" id="clearAll">Show all projects</button></p>
+      <div class="more-row"><button class="btn btn-outline magnetic" type="button" id="more" aria-controls="grid" hidden><span>Show all 24 projects</span></button></div>
+    </div>
+  </section>
+
+  <!-- 5. Cybersecurity -->
+  <section class="block security" id="security" aria-labelledby="secTitle">
+    <div class="wrap sec-grid">
+      <div class="sec-left">
+        <h2 class="sec-title" id="secTitle" data-split>Cybersecurity</h2>
+        <p class="sec-lede">I'm a cybersecurity enthusiast at the start of learning it properly, and I intend to go deep. I practise first on the software I write.</p>
+        <div class="term" id="term" role="img" aria-label="Terminal: learning cybersecurity in depth, practising on my own projects">
+          <div class="term-bar"><i></i><i></i><i></i><span>mohamed@esi: ~</span></div>
+          <pre class="term-body" id="termBody"></pre>
+        </div>
+        <div class="learning" id="learning"></div>
+      </div>
+      <div class="sec-right">
+        <h3 class="sub">Protections built into my projects</h3>
+        <div class="guards" id="guards"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Contact, with where I post -->
+  <section class="contact" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 class="contact-title" id="contactTitle"><span class="line">Let's</span><span class="line">talk</span></h2>
+        <p class="contact-lede">Write to me about work, or to see the code of any project on this page.</p>
+        <div class="email-row" id="emailRow"></div>
+      </div>
+      <div class="find">
+        <h3 class="sub">Find me</h3>
+        <p class="muted">I post short videos about tech on Instagram.</p>
+        <ul class="link-list" id="contactLinks"></ul>
+      </div>
+    </div>
+    <footer class="foot">
+      <span>© <span id="year">2026</span> Mohamed Sifi</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </section>
+</main>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet-in" id="sheetBody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/profile.js?v=6"></script>
+<script src="js/projects.js?v=6"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/ScrambleTextPlugin.min.js"></script>
+<script src="assets/vendor/Flip.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="js/bg.js?v=6"></script>
+<script src="js/app.js?v=6"></script>
+</body>
+</html>
